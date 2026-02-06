@@ -1,0 +1,112 @@
+<html>
+    <head>
+        <title>INTERVIEW CHATBOT</title>
+        <style>
+            body{
+    font-family: Arial,sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.chat-container{
+    width: 400px;
+    height: 600px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,1);
+    display: flex;
+    flex-direction: column;
+}
+.chat-header{
+    background: #4a90e2;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+
+}
+.chat-box{
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+.message{
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 75%;
+}
+.bot{
+    background: #e6e6e6;
+    align-self: flex-start;
+}
+.user{
+    background: #4a90e2;
+    color: white;
+    align-self: flex-end;
+}
+.input-area{
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+button{
+    padding: 8px 12px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+        </style>
+        </head>
+    <body>
+
+        <div class="chat-container">
+    <div class="chat-header">AI INTERVIEWER</div>
+<div id="chat-box" class="chat-box"></div>
+<div class="input-area">
+    <input type="text" id="user_input" placeholder="type your answer....">
+    <button onclick="sendMessage()">Send</button>
+</div></div>
+<script>
+    const chatbox=document.getElementById("chat-box");
+    function addMessage(text,sender){
+        const msg=document.createElement("div");
+        msg.classList.add("message",sender);
+        msg.innerText=text;
+        chatbox.appendChild(msg);
+        chatbox.scrollTop=chatbox.scrollHeight;
+}
+function sendMessage(){
+    const input=document.getElementById("user-input");
+    const userText=input.value.trim();
+    if(userText==="") return;
+    addMessage(userText,"user");
+    input.value="";
+    fetch("http://localhost:5000/chat",{
+        method="post",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:userText})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        addMessage(data.reply,"bot");
+     })
+     .catch(err=>{
+        addMessage("cannot cannect to AI server","bot");
+        console.error(err);
+     });
+}
+document.getElementById("user-input").addEventListener("keypress",function(e){
+    if(e.key==="enter"){
+        sendMessage();
+    }
+});
+window.onload=()=>{
+    addMessage("Hello! Welcome to your AI interview.tell mme about yourself.","bot")
+};
+</script>
+</body>
+</html>
