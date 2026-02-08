@@ -69,7 +69,8 @@ button{
 <div class="input-area">
     <input type="text" id="user_input" placeholder="type your answer....">
     <button onclick="sendMessage()">Send</button>
-</div></div>
+     <button class="skip" onclick="skipQuestion()">Skip</button>
+    </div></div>
 <script>
     const chatbox=document.getElementById("chat-box");
     function addMessage(text,sender){
